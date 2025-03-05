@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEC Filings Downloader</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>SEC Filings Downloader</h1>
+        
+        <div class="search-container">
+            <input type="text" id="ticker-input" placeholder="Enter ticker symbol (e.g., AAPL, MSFT)">
+            <button id="search-btn">Search</button>
+        </div>
+        
+        <div class="filing-options">
+            <h3>Select Filing Types</h3>
+            <div class="checkbox-group">
+                <div class="checkbox-item">
+                    <input type="checkbox" id="filing-10K" value="10-K" checked>
+                    <label for="filing-10K">10-K (Annual Report)</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="filing-10Q" value="10-Q" checked>
+                    <label for="filing-10Q">10-Q (Quarterly Report)</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="filing-8K" value="8-K">
+                    <label for="filing-8K">8-K (Current Report)</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="filing-DEF14A" value="DEF 14A">
+                    <label for="filing-DEF14A">DEF 14A (Proxy Statement)</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="filing-S1" value="S-1">
+                    <label for="filing-S1">S-1 (Registration Statement)</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="filing-424B" value="424B">
+                    <label for="filing-424B">424B (Prospectus)</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="filing-4" value="4">
+                    <label for="filing-4">Form 4 (Insider Trading)</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="filing-20F" value="20-F">
+                    <label for="filing-20F">20-F (Foreign Annual Report)</label>
+                </div>
+            </div>
+        </div>
+        
+        <div class="keyword-search">
+            <h3>Keyword Search (Optional)</h3>
+            <div class="search-field">
+                <input type="text" id="keyword-input" placeholder="Search for specific content (e.g., 'Item 5.02')">
+                <div class="search-help">
+                    <p>Enter keywords to filter filings by their content. Example searches:</p>
+                    <ul>
+                        <li>"Item 5.02" - Find 8-K filings with officer changes</li>
+                        <li>"acquisition" - Find filings mentioning acquisitions</li>
+                        <li>"compensation committee" - Find filings discussing compensation</li>
+                    </ul>
+                    <p class="note">Note: Keyword search will download and scan filing content, which may take longer.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="error-message" id="error-message"></div>
+        
+        <div class="loader" id="loader"></div>
+        
+        <div class="results-container" id="results-container">
+            <div class="no-results" id="no-results">No filings found. Try different search criteria.</div>
+            
+            <div class="company-info" id="company-info" style="display: none;">
+                <h3 id="company-name">Company Name</h3>
+                <p id="company-details">CIK: <span id="company-cik"></span> | Exchange: <span id="company-exchange"></span></p>
+            </div>
+            
+            <table class="filing-table" id="filing-table" style="display: none;">
+                <thead>
+                    <tr>
+                        <th>Filing Type</th>
+                        <th>Release Date</th>
+                        <th>Description</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="filing-table-body">
+                    <!-- Search results will be populated here, showing past 9 months by default -->
+                </tbody>
+            </table>
+            <div id="filing-period-info" style="margin-top: 10px; font-size: 14px; color: #666; display: none;">
+                Showing filings from the past 9 months, sorted by most recent first.
+            </div>
+            
+            <button class="download-all-btn" id="download-all-btn" style="display: none;">Download All Selected</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
